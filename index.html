@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Page de demande de suppression de données personnelles">
+    <title>Demande de suppression de données - Alonu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip to main content link for keyboard users -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    
+    <header class="header" role="banner">
+        <div class="container">
+            <h1 class="app-name">Alonu</h1>
+        </div>
+    </header>
+
+    <main class="main-content" id="main-content" role="main">
+        <div class="container">
+            <h2>Demande de suppression de données personnelles</h2>
+            
+            <!-- Procedure steps section -->
+            <section class="section procedure-section" aria-labelledby="procedure-title">
+                <h3 id="procedure-title">Procédure de demande de suppression</h3>
+                <ol class="procedure-steps">
+                    <li>Remplissez le formulaire ci-dessous avec votre adresse email associée à votre compte</li>
+                    <li>Sélectionnez les types de données que vous souhaitez supprimer</li>
+                    <li>Lisez attentivement les conséquences de la suppression</li>
+                    <li>Confirmez votre demande en cochant la case de confirmation</li>
+                    <li>Cliquez sur le bouton "Envoyer la demande"</li>
+                    <li>Un email de confirmation sera envoyé à votre adresse</li>
+                </ol>
+            </section>
+
+            <!-- Data types section -->
+            <section class="section data-types-section" aria-labelledby="data-types-title">
+                <h3 id="data-types-title">Types de données pouvant être supprimées</h3>
+                <ul class="data-types-list">
+                    <li>
+                        <strong>Données de compte</strong>
+                        <p>Informations collectées lors de la création de votre compte : nom, adresse email, identifiants de connexion.</p>
+                    </li>
+                    <li>
+                        <strong>Données de géolocalisation</strong>
+                        <p>Données de position géographique collectées par l'application lors de son utilisation.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Processing delays section -->
+            <section class="section delays-section" aria-labelledby="delays-title">
+                <h3 id="delays-title">Délais de traitement</h3>
+                <div class="info-box">
+                    <p>Votre demande de suppression sera traitée dans un délai de <strong>30 jours ouvrés</strong> à compter de la réception de votre demande.</p>
+                    <p>Vous recevrez une confirmation par email une fois la suppression effectuée.</p>
+                </div>
+            </section>
+
+            <!-- Consequences section -->
+            <section class="section consequences-section" aria-labelledby="consequences-title">
+                <h3 id="consequences-title">Conséquences de la suppression</h3>
+                
+                <div class="consequence-card consequence-account">
+                    <h4>Suppression des données de compte</h4>
+                    <ul>
+                        <li>Votre compte sera définitivement supprimé</li>
+                        <li>Vous ne pourrez plus vous connecter à l'application</li>
+                        <li>Toutes vos préférences et paramètres seront perdus</li>
+                        <li>Vous devrez créer un nouveau compte si vous souhaitez réutiliser l'application</li>
+                    </ul>
+                </div>
+
+                <div class="consequence-card consequence-geolocation">
+                    <h4>Suppression des données de géolocalisation</h4>
+                    <ul>
+                        <li>Tout l'historique de vos positions sera supprimé</li>
+                        <li>Les données de localisation associées à votre compte seront effacées</li>
+                        <li>Cette action est irréversible</li>
+                    </ul>
+                </div>
+
+                <div class="consequence-card consequence-legal">
+                    <h4>Conservation légale</h4>
+                    <div class="warning-box">
+                        <p><strong>Important :</strong> Conformément aux obligations légales, certaines données peuvent être conservées pendant une durée limitée :</p>
+                        <ul>
+                            <li>Données de facturation : <strong>10 ans</strong> (obligation comptable)</li>
+                            <li>Données de connexion : <strong>1 an</strong> (obligation légale de conservation)</li>
+                        </ul>
+                        <p>Ces données seront automatiquement supprimées à l'expiration de ces délais légaux.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deletion request form -->
+            <section class="section form-section" aria-labelledby="form-title">
+                <h3 id="form-title">Formulaire de demande</h3>
+                
+                <!-- Success message (hidden by default) -->
+                <div id="success-message" class="success-message" style="display: none;" tabindex="-1" role="alert">
+                    <h4>Demande envoyée avec succès</h4>
+                    <p>Votre client email va s'ouvrir avec votre demande pré-remplie. Veuillez l'envoyer pour finaliser votre demande.</p>
+                    <p>Vous recevrez une confirmation de réception par email dans les plus brefs délais.</p>
+                </div>
+                
+                <form id="deletion-form" class="deletion-form" novalidate>
+                    <!-- Email field -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            Adresse email associée au compte <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="votre@email.com"
+                            required
+                            autocomplete="email"
+                            aria-describedby="email-error"
+                        >
+                        <span id="email-error" class="error-message" role="alert" style="display: none;"></span>
+                    </div>
+                    
+                    <!-- Data types selection -->
+                    <fieldset class="form-group">
+                        <legend class="form-label">
+                            Types de données à supprimer <span class="required">*</span>
+                        </legend>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    id="delete-all" 
+                                    name="delete-all"
+                                    class="checkbox-input"
+                                >
+                                <span class="checkbox-text"><strong>Supprimer toutes mes données</strong></span>
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-group checkbox-indent">
+                            <label class="checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    id="account-data" 
+                                    name="account-data"
+                                    class="checkbox-input"
+                                >
+                                <span class="checkbox-text">Données de compte (nom, email, identifiants)</span>
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-group checkbox-indent">
+                            <label class="checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    id="geolocation-data" 
+                                    name="geolocation-data"
+                                    class="checkbox-input"
+                                >
+                                <span class="checkbox-text">Données de géolocalisation</span>
+                            </label>
+                        </div>
+                        
+                        <span id="dataTypes-error" class="error-message" role="alert" style="display: none;"></span>
+                    </fieldset>
+                    
+                    <!-- Retained data message -->
+                    <div id="retained-data-message" class="retained-data-message" style="display: none;">
+                        <p><strong>Données qui seront conservées :</strong></p>
+                        <ul id="retained-data-list"></ul>
+                    </div>
+                    
+                    <!-- Confirmation checkbox -->
+                    <div class="form-group">
+                        <div class="checkbox-group confirmation-group">
+                            <label class="checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    id="confirmation" 
+                                    name="confirmation"
+                                    class="checkbox-input"
+                                    required
+                                    aria-describedby="confirmation-error"
+                                >
+                                <span class="checkbox-text">
+                                    Je confirme avoir lu et compris les conséquences de la suppression de mes données. 
+                                    Je comprends que cette action est irréversible. <span class="required">*</span>
+                                </span>
+                            </label>
+                        </div>
+                        <span id="confirmation-error" class="error-message" role="alert" style="display: none;"></span>
+                    </div>
+                    
+                    <!-- Submit button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Envoyer la demande de suppression
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2025 Alonu. Tous droits réservés.</p>
+            <p>Contact : <a href="mailto:contact@alonu.com">contact@alonu.com</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
